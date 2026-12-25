@@ -1,0 +1,25 @@
+class Solution {
+public:
+    int rob(vector<int>& nums) {
+        int n = nums.size();
+        if (n == 1) {
+            return nums[0];
+        } else if (n == 2) {
+            return std::max(nums[0], nums[1]);
+        }
+        vector<int> dp1(n);
+        dp1[0] = 0;
+        dp1[1] = nums[0];
+        vector<int> dp2(n);
+        dp2[0] = 0;
+        dp2[1] = nums[1];
+        for (int i = 2; i < n; ++i) {
+            dp1[i] = std::max(dp1[i - 1], dp1[i - 2] + nums[i - 1]);
+        }
+        for (int i = 2; i < n; ++i) {
+            dp2[i] = std::max(dp2[i - 1], dp2[i - 2] + nums[i]);
+        }
+
+        return std::max(dp1[n - 1], dp2[n - 1]);
+    }
+};
